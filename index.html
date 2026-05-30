@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>TESTGIFT | خرید گیفت کارت دیجیتال</title>
+    <style>
+        /* ================================================
+           متغیرهای CSS
+           ================================================ */
+        :root {
+            --bg-primary: #0A0A0F;
+            --bg-secondary: #1A1A2E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0A0B0;
+            --brand-color: #6C5CE7;
+            --brand-hover: #5B4BC4;
+            --glass-bg: rgba(30, 30, 46, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            --transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            --nav-height: 70px;
+        }
+
+        /* ================================================
+           پایه و ریست
+           ================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            direction: rtl;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        button {
+            font-family: var(--font-family);
+            cursor: pointer;
+        }
+
+        /* ================================================
+           اسکرول بار سفارشی
+           ================================================ */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--brand-color);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-hover);
+        }
+
+        /* ================================================
+           آیکون‌های SVG (داخلی - دقیق)
+           ================================================ */
+        .icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        .icon-sm { width: 18px; height: 18px; }
+        .icon-lg { width: 32px; height: 32px; }
+        .icon-xl { width: 48px; height: 48px; }
+
+        .icon-home {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M3 12l9-9 9 9M5 10v9h4v-5h6v5h4v-9' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-gift {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M20 12v8h-4v-8' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 12v8H4v-8' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Cpath d='M12 8v4' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Cpath d='M16 6a4 4 0 0 0-8 0' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-contact {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-user {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='12' cy='7' r='4' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-arrow-up {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7' stroke='%23FFFFFF' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-telegram {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2326A5E4' viewBox='0 0 24 24'%3E%3Cpath d='M22.5 3.5l-19 9 7 2.5 12-11.5z' stroke='%2326A5E4' stroke-width='1.5' fill='none'/%3E%3Cpath d='M10.5 14.5l-2 6 4-3' stroke='%2326A5E4' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-whatsapp {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%2325D366' viewBox='0 0 24 24'%3E%3Cpath d='M22 12.03c0 5.52-4.48 10-10 10-1.73 0-3.36-.44-4.78-1.22l-5.22 1.41 1.59-5.11C3.42 16.82 3 15.46 3 14.03c0-5.52 4.48-10 10-10s10 4.48 10 10z' stroke='%2325D366' stroke-width='1.5' fill='none'/%3E%3Cpath d='M7.5 8.5l1.5 2 2-1' stroke='%2325D366' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-mail {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Cpolyline points='22,6 12,13 2,6' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-instagram {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23E4405F' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='5' stroke='%23E4405F' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='12' cy='12' r='4' stroke='%23E4405F' stroke-width='1.5' fill='none'/%3E%3Ccircle cx='18' cy='6' r='1.5' fill='%23E4405F'/%3E%3C/svg%3E");
+        }
+
+        /* لوگوهای اختصاصی برندها */
+        .icon-playstation {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M5 3h14v18H5z' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 7l8 5-8 5' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-spotify {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%231DB954' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' stroke='%231DB954' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 12c2.5-2 5-2 7.5 0' stroke='%231DB954' stroke-width='1.5' fill='none'/%3E%3Cpath d='M6 10c4-3 8-3 12 0' stroke='%231DB954' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-apple {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFFFFF' viewBox='0 0 24 24'%3E%3Cpath d='M12 2c-1.5 0-3 1-3 3.5v1c0 1-1 2-1 2.5' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Cpath d='M18 8c1.5 0 3 1 3 3.5v1c0 1 1 2 1 2.5' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3Cpath d='M12 12l-2-2-2 2 2 2z' stroke='%23FFFFFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-netflix {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23E50914' viewBox='0 0 24 24'%3E%3Cpath d='M4 2h16v20H4z' stroke='%23E50914' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 5l8 14' stroke='%23E50914' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-google {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%234285F4' viewBox='0 0 24 24'%3E%3Cpath d='M22.5 12c0-1-.1-2-.3-3h-9.9v6h5.6c-.2 1.1-1 2.1-2.1 2.7v2.2h3.3c2-1.9 3.4-4.6 3.4-7.9z' stroke='%234285F4' stroke-width='1.5' fill='none'/%3E%3Cpath d='M12.3 8.7c.5-1.4 1.9-2.4 3.5-2.4 1.1 0 2 .3 2.8.9l3.2-3.2C18.6 2.6 15.2 1 12.3 1c-4.4 0-8.2 2.6-10 6.4l3.8 3.1c.4-2.4 2.5-4.2 5-4.2z' stroke='%234285F4' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-steam {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%231A9FFF' viewBox='0 0 24 24'%3E%3Cpath d='M16 3h-8v18h8z' stroke='%231A9FFF' stroke-width='1.5' fill='none'/%3E%3Cpath d='M12 12l-3-3-3 3 3 3z' stroke='%231A9FFF' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-xbox {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23107C10' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z' stroke='%23107C10' stroke-width='1.5' fill='none'/%3E%3Cpath d='M7 8l5 5 5-5' stroke='%23107C10' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-amazon {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FF9900' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v16H4z' stroke='%23FF9900' stroke-width='1.5' fill='none'/%3E%3Cpath d='M8 8l8 8' stroke='%23FF9900' stroke-width='1.5' fill='none'/%3E%3Cpath d='M16 8l-8 8' stroke='%23FF9900' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-roblox {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23FF0000' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l-5 5v10l5 5 5-5V7l-5-5z' stroke='%23FF0000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+        .icon-discord {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%235865F2' viewBox='0 0 24 24'%3E%3Cpath d='M7 6h10v12H7z' stroke='%235865F2' stroke-width='1.5' fill='none'/%3E%3Cpath d='M10 9l4 6' stroke='%235865F2' stroke-width='1.5' fill='none'/%3E%3Cpath d='M14 9l-4 6' stroke='%235865F2' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+        }
+
+        /* ================================================
+           هدر (شیشه‌ای)
+           ================================================ */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(108, 92, 231, 0.15);
+            padding: 16px 24px;
+            transition: var(--transition);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .header-inner .logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, var(--brand-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .header-inner .logo span {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--brand-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links .btn-contact-nav {
+            background: var(--brand-color);
+            color: #fff !important;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links .btn-contact-nav:hover {
+            background: var(--brand-hover);
+            transform: translateY(-2px);
+        }
+
+        .nav-links .btn-contact-nav::after {
+            display: none !important;
+        }
+
+        /* ================================================
+           هیرو
+           ================================================ */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #FFFFFF, var(--brand-color), #FF6B6B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero .hero-badge {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 12px;
+        }
+
+        /* ================================================
+           بخش محصولات
+           ================================================ */
+        .products-section {
+            padding: 40px 24px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .products-section .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .products-section .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 24px;
+        }
+
+        /* کارت گیفت کارت */
+        .gift-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 24px 20px 20px;
+            transition: var(--transition);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--brand-color);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(108, 92, 231, 0.3);
+            box-shadow: 0 8px 40px rgba(108, 92, 231, 0.15);
+            background: rgba(30, 30, 46, 0.7);
+        }
+
+        .gift-card:hover::before {
+            opacity: 1;
+        }
+
+        .gift-card .card-logo {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: var(--transition);
+        }
+
+        .gift-card:hover .card-logo {
+            transform: scale(1.05);
+        }
+
+        .gift-card .card-logo .icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .gift-card .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .gift-card .card-brand {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .gift-card .card-values {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .gift-card .card-values .value-chip {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--transition);
+        }
+
+        .gift-card .card-values .value-chip:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .gift-card .card-values .value-chip.highlight {
+            background: rgba(108, 92, 231, 0.15);
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            color: var(--text-primary);
+        }
+
+        .gift-card .buy-btn {
+            background: var(--brand-color);
+            color: #fff;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .gift-card .buy-btn:hover {
+            background: var(--brand-hover);
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        /* ================================================
+           بخش تماس
+           ================================================ */
+        .contact-section {
+            max-width: 1400px;
+            margin: 0 auto 40px;
+            padding: 0 24px;
+        }
+
+        .contact-section .contact-box {
+            background: rgba(108, 92, 231, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 40px 32px;
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            text-align: center;
+        }
+
+        .contact-section .contact-box h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .contact-section .contact-box p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .contact-section .contact-box .contact-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-section .contact-box .contact-buttons .contact-btn {
+            background: rgba(108, 92, 231, 0.8);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-section .contact-box .contact-buttons .contact-btn:hover {
+            background: var(--brand-hover);
+            transform: translateY(-3px);
+        }
+
+        /* ================================================
+           فوتر
+           ================================================ */
+        .footer {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 24px 20px 16px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .footer .copyright {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 12px;
+        }
+
+        .footer .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .footer .footer-socials a {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .footer .footer-socials a:hover {
+            background: var(--brand-color);
+            transform: translateY(-4px);
+        }
+
+        .footer .footer-socials a .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* ================================================
+           منوی پایین شناور (موبایل)
+           ================================================ */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 26, 46, 0.92);
+            backdrop-filter: blur(20px);
+            height: var(--nav-height);
+            display: none;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 2000;
+            border-top: 1px solid rgba(108, 92, 231, 0.15);
+            padding: 0 8px;
+            box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .bottom-nav .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 4px 8px;
+            border-radius: 12px;
+            flex: 1;
+            max-width: 70px;
+        }
+
+        .bottom-nav .bottom-nav-item .icon {
+            width: 22px;
+            height: 22px;
+            transition: var(--transition);
+        }
+
+        .bottom-nav .bottom-nav-item span {
+            transition: var(--transition);
+        }
+
+        .bottom-nav .bottom-nav-item:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .bottom-nav .bottom-nav-item:hover .icon {
+            filter: brightness(1.2);
+        }
+
+        .bottom-nav .bottom-nav-item.active {
+            color: var(--brand-color);
+        }
+
+        .bottom-nav .bottom-nav-item.active .icon {
+            filter: none;
+        }
+
+        .bottom-nav .bottom-nav-item.active::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 3px;
+            background: var(--brand-color);
+            border-radius: 0 0 4px 4px;
+        }
+
+        /* ================================================
+           دکمه بازگشت به بالا
+           ================================================ */
+        .scroll-top {
+            position: fixed;
+            bottom: calc(var(--nav-height) + 20px);
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            background: rgba(108, 92, 231, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            border: none;
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(108, 92, 231, 0.2);
+            z-index: 999;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 32px rgba(108, 92, 231, 0.3);
+        }
+
+        .scroll-top .icon {
+            width: 20px;
+            height: 20px;
+            filter: brightness(10);
+        }
+
+        /* ================================================
+           رسپانسیو
+           ================================================ */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+            .hero h2 {
+                font-size: 28px;
+            }
+            .hero p {
+                font-size: 16px;
+            }
+            .bottom-nav {
+                display: flex;
+            }
+            body {
+                padding-bottom: calc(var(--nav-height) + 8px);
+            }
+            .nav-links {
+                display: none;
+            }
+            .header-inner .logo h1 {
+                font-size: 22px;
+            }
+            .products-section .section-title {
+                font-size: 26px;
+            }
+            .contact-section .contact-box {
+                padding: 28px 20px;
+            }
+            .contact-section .contact-box h3 {
+                font-size: 20px;
+            }
+            .scroll-top {
+                bottom: calc(var(--nav-height) + 20px);
+                width: 38px;
+                height: 38px;
+            }
+            .scroll-top .icon {
+                width: 16px;
+                height: 16px;
+            }
+            .gift-card {
+                padding: 16px 14px;
+            }
+            .gift-card .card-logo {
+                width: 48px;
+                height: 48px;
+            }
+            .gift-card .card-logo .icon {
+                width: 24px;
+                height: 24px;
+            }
+            .gift-card .card-title {
+                font-size: 14px;
+            }
+            .gift-card .buy-btn {
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                gap: 12px;
+            }
+            .gift-card .card-title {
+                font-size: 12px;
+            }
+            .gift-card .card-values .value-chip {
+                font-size: 10px;
+                padding: 2px 10px;
+            }
+            .gift-card .buy-btn {
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+            .hero h2 {
+                font-size: 24px;
+            }
+            .header-inner .logo h1 {
+                font-size: 18px;
+            }
+            .header {
+                padding: 12px 16px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .bottom-nav {
+                display: none !important;
+            }
+            body {
+                padding-bottom: 0;
+            }
+            .scroll-top {
+                bottom: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================================================
+    هدر
+    ================================================ -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <h1>TESTGIFT</h1>
+                <span>هدیه‌ای دیجیتال برای هر سلیقه</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">خانه</a>
+                <a href="#products">محصولات</a>
+                <a href="#contact" class="btn-contact-nav">تماس با ما</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================================================
+    هیرو
+    ================================================ -->
+    <section class="hero" id="home">
+        <h2>🎁 گیفت کارت‌های محبوب</h2>
+        <p>هدیه‌ای دیجیتال برای هر سلیقه | پلی استیشن، اسپاتیفای، اپل و ...</p>
+        <div class="hero-badge">🔒 خرید امن و تضمین شده</div>
+    </section>
+
+    <!-- ================================================
+    محصولات
+    ================================================ -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">✨ گیفت کارت‌های ویژه</h2>
+        <p class="section-subtitle">محصولات دیجیتال با ضمانت اصالت</p>
+        <div class="products-grid" id="productsGrid">
+            <!-- توسط جاوااسکریپت پر می‌شود -->
+        </div>
+    </section>
+
+    <!-- ================================================
+    تماس
+    ================================================ -->
+    <section class="contact-section" id="contact">
+        <div class="contact-box">
+            <h3>📞 پشتیبانی ۲۴ ساعته</h3>
+            <p>برای راهنمایی و خرید با ما در ارتباط باشید</p>
+            <div class="contact-buttons">
+                <a href="#" class="contact-btn">
+                    <span class="icon icon-telegram" style="width:18px;height:18px;filter:brightness(10);"></span>
+                    تلگرام
+                </a>
+                <a href="#" class="contact-btn">
+                    <span class="icon icon-whatsapp" style="width:18px;height:18px;filter:brightness(10);"></span>
+                    واتساپ
+                </a>
+                <a href="#" class="contact-btn">
+                    <span class="icon icon-mail" style="width:18px;height:18px;filter:brightness(10);"></span>
+                    ایمیل
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================
+    فوتر
+    ================================================ -->
+    <footer class="footer">
+        <div class="footer-socials">
+            <a href="#" aria-label="اینستاگرام">
+                <span class="icon icon-instagram" style="filter:brightness(0.6);"></span>
+            </a>
+            <a href="#" aria-label="تلگرام">
+                <span class="icon icon-telegram" style="filter:brightness(0.6);"></span>
+            </a>
+            <a href="#" aria-label="واتساپ">
+                <span class="icon icon-whatsapp" style="filter:brightness(0.6);"></span>
+            </a>
+        </div>
+        <div class="copyright">© ۱۴۰۴ TESTGIFT | تمامی حقوق محفوظ است</div>
+    </footer>
+
+    <!-- ================================================
+    منوی پایین شناور (موبایل)
+    ================================================ -->
+    <nav class="bottom-nav">
+        <button class="bottom-nav-item active" onclick="scrollToTop()" aria-label="خانه">
+            <span class="icon icon-home"></span>
+            <span>خانه</span>
+        </button>
+        <button class="bottom-nav-item" onclick="scrollToProducts()" aria-label="محصولات">
+            <span class="icon icon-gift"></span>
+            <span>محصولات</span>
+        </button>
+        <button class="bottom-nav-item" onclick="scrollToContact()" aria-label="تماس">
+            <span class="icon icon-contact"></span>
+            <span>تماس</span>
+        </button>
+        <button class="bottom-nav-item" aria-label="پروفایل">
+            <span class="icon icon-user"></span>
+            <span>پروفایل</span>
+        </button>
+    </nav>
+
+    <!-- ================================================
+    دکمه بازگشت به بالا
+    ================================================ -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()" aria-label="بازگشت به بالا">
+        <span class="icon icon-arrow-up"></span>
+    </button>
+
+    <!-- ================================================
+    جاوااسکریپت
+    ================================================ -->
+    <script>
+        // ================================================
+        // داده‌های گیفت کارت‌ها
+        // ================================================
+        const giftCards = [{
+            id: 1,
+            name: 'PlayStation Store Gift Card',
+            brand: 'پلی استیشن',
+            icon: 'icon-playstation',
+            brandColor: '#003791',
+            logoBg: '#1A1A2E',
+            values: ['20$', '50$', '100$']
+        }, {
+            id: 2,
+            name: 'Spotify Premium Gift Card',
+            brand: 'اسپاتیفای',
+            icon: 'icon-spotify',
+            brandColor: '#1DB954',
+            logoBg: '#191414',
+            values: ['1 ماه', '3 ماه', '6 ماه', '12 ماه']
+        }, {
+            id: 3,
+            name: 'Apple App Store & iTunes',
+            brand: 'اپل',
+            icon: 'icon-apple',
+            brandColor: '#FFFFFF',
+            logoBg: '#000000',
+            values: ['25$', '50$', '100$']
+        }, {
+            id: 4,
+            name: 'Netflix Gift Card',
+            brand: 'نتفلیکس',
+            icon: 'icon-netflix',
+            brandColor: '#E50914',
+            logoBg: '#1A1A2E',
+            values: ['30 روز', '60 روز', '90 روز']
+        }, {
+            id: 5,
+            name: 'Google Play Gift Card',
+            brand: 'گوگل پلی',
+            icon: 'icon-google',
+            brandColor: '#4285F4',
+            logoBg: '#1A1A2E',
+            values: ['10$', '25$', '50$']
+        }, {
+            id: 6,
+            name: 'Steam Wallet Gift Card',
+            brand: 'استیم',
+            icon: 'icon-steam',
+            brandColor: '#1A9FFF',
+            logoBg: '#171D25',
+            values: ['20$', '50$', '100$']
+        }, {
+            id: 7,
+            name: 'Xbox Gift Card',
+            brand: 'ایکس باکس',
+            icon: 'icon-xbox',
+            brandColor: '#107C10',
+            logoBg: '#1A1A2E',
+            values: ['25$', '50$', '100$']
+        }, {
+            id: 8,
+            name: 'Amazon Gift Card',
+            brand: 'آمازون',
+            icon: 'icon-amazon',
+            brandColor: '#FF9900',
+            logoBg: '#1A1A2E',
+            values: ['25$', '50$', '100$']
+        }, {
+            id: 9,
+            name: 'Roblox Gift Card',
+            brand: 'روبلکس',
+            icon: 'icon-roblox',
+            brandColor: '#FF0000',
+            logoBg: '#1A1A2E',
+            values: ['10$', '25$', '50$']
+        }, {
+            id: 10,
+            name: 'Discord Nitro Gift Card',
+            brand: 'دیسکورد',
+            icon: 'icon-discord',
+            brandColor: '#5865F2',
+            logoBg: '#1A1A2E',
+            values: ['1 ماه', '3 ماه', '12 ماه']
+        }];
+
+        // ================================================
+        // رندر کارت‌ها
+        // ================================================
+        function renderCards() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            giftCards.forEach(function(card) {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'gift-card';
+                cardEl.style.setProperty('--brand-color', card.brandColor);
+
+                // تعیین اینکه کدام مقدار هایلایت شود
+                let valuesHtml = '';
+                card.values.forEach(function(val, index) {
+                    const isHighlight = index === 1 || (card.values.length > 2 && index === 1);
+                    valuesHtml +=
+                        `<span class="value-chip ${isHighlight ? 'highlight' : ''}">${val}</span>`;
+                });
+
+                cardEl.innerHTML = `
+                    <div class="card-logo">
+                        <span class="icon ${card.icon}"></span>
+                    </div>
+                    <div class="card-title">${card.name}</div>
+                    <div class="card-brand">${card.brand}</div>
+                    <div class="card-values">${valuesHtml}</div>
+                    <button class="buy-btn" onclick="buyCard('${card.name}')">خرید گیفت کارت</button>
+                `;
+                grid.appendChild(cardEl);
+            });
+        }
+
+        // ================================================
+        // عملکرد دکمه خرید
+        // ================================================
+        function buyCard(name) {
+            alert('🛒 درخواست خرید ' + name + ' ثبت شد.\nبه زودی با شما تماس می‌گیریم.');
+        }
+
+        // ================================================
+        // توابع اسکرول
+        // ================================================
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            updateActiveNav('home');
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+            updateActiveNav('products');
+        }
+
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            updateActiveNav('contact');
+        }
+
+        // ================================================
+        // به‌روزرسانی منوی پایین
+        // ================================================
+        function updateActiveNav(section) {
+            const items = document.querySelectorAll('.bottom-nav .bottom-nav-item');
+            items.forEach(function(item) {
+                item.classList.remove('active');
+            });
+
+            if (section === 'home') {
+                items[0].classList.add('active');
+            } else if (section === 'products') {
+                items[1].classList.add('active');
+            } else if (section === 'contact') {
+                items[2].classList.add('active');
+            }
+        }
+
+        // ================================================
+        // دکمه بازگشت به بالا
+        // ================================================
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('scrollTop');
+            if (window.scrollY > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        });
+
+        // ================================================
+        // بارگذاری اولیه
+        // ================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCards();
+        });
+    </script>
+</body>
+</html>
